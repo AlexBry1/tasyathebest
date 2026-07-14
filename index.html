@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Таси</title>
+    <!-- Иконка вкладки в виде черного сердца -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🖤</text></svg>">
+    
+    <style>
+        /* Общие настройки страницы */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Эффект тусклой лампы */
+            background: radial-gradient(circle, #141416 0%, #070708 100%);
+            color: #a1a1aa; 
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            overflow-x: hidden;
+        }
+
+        /* Контейнер для письма */
+        .container {
+            max-width: 600px;
+            width: 90%;
+            padding: 80px 20px 120px 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Приветствие с эффектом печати */
+        .greeting {
+            font-size: 1.4rem;
+            color: #f4f4f5;
+            margin-bottom: 60px;
+            min-height: 40px;
+            border-right: 2px solid rgba(244, 244, 245, 0.75);
+            white-space: nowrap;
+            width: 0;
+            overflow: hidden;
+            animation: 
+                typing 2s steps(13, end) 0.5s forwards,
+                blink 0.75s step-end infinite;
+        }
+
+        /* Абзацы письма, которые плавно проявляются при скролле */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 0.8;
+            transform: translateY(0);
+        }
+
+        .fade-in-section:hover {
+            opacity: 1;
+            color: #e4e4e7;
+            transition: opacity 0.3s ease, color 0.3s ease;
+        }
+
+        /* Финальная строчка */
+        .signature {
+            margin-top: 80px;
+            font-style: italic;
+            text-align: right;
+            color: #f4f4f5;
+        }
+
+        /* Разбитое черное сердце в самом конце */
+        .end-mark {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 1.4rem;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            filter: grayscale(100%) brightness(40%);
+        }
+        
+        .end-mark.show {
+            opacity: 0.5;
+        }
+
+        /* Анимации */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 140px; }
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(244, 244, 245, 0.75); }
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 480px) {
+            .fade-in-section {
+                font-size: 1rem;
+                text-align: left;
+                margin-bottom: 40px;
+            }
+            .greeting {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Блок с эффектом печати -->
+        <div class="greeting" id="greeting">Привет, Тась.</div>
+        
+        <!-- Абзацы письма -->
+        <div class="fade-in-section">
+            Мне все еще стыдно, что я говорил и делал, ты не представляешь как. Я просто не могу жить, зная, что я тебя как-то обидел.
+        </div>
+        
+        <div class="fade-in-section">
+            Тась, я не могу представить мир без тебя, и я хочу сделать так, чтобы этот мир становился еще прекраснее благодаря тебе.
+        </div>
+        
+        <div class="fade-in-section">
+            Извини, что я подвел тебя и теперь ты, наверное, считаешь меня плохим человеком, но я про тебя никогда так не скажу и всегда защищу.
+        </div>
+        
+        <div class="fade-in-section">
+            Я восхищаюсь твоей красотой, твоей добротой, твоей милотой и особенно твоим голосом - мне так этого не хватает.
+        </div>
+        
+        <div class="fade-in-section">
+            Наверное, ты не захочешь со мной поговорить, и я это все понимаю. Тась, я очень сильно хочу узнать, как у тебя дела, что делала, да и просто поговорить обо всем на свете как раньше.
+        </div>
+
+        <div class="fade-in-section">
+            Тась, я не хочу терять и забывать тебя, я просто не смогу это сделать. Ты самое лучшее, что было в моей жизни. За это время ты для меня стала очень родным человеком. Мне так с тобой хорошо.
+        </div>
+
+        <div class="fade-in-section">
+            Давай пожалуйста поговорим, я не смогу себе простить то, что мы станем друг другу чужими.
+        </div>
+        
+        <div class="fade-in-section signature">
+            Я очень скучаю.
+        </div>
+
+        <!-- Разбитое черное сердце -->
+        <div class="end-mark" id="endMark">💔</div>
+    </div>
+
+    <script>
+        // Код для плавного появления текста при прокрутке
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    
+                    // Показываем сердце после финальной строки
+                    if (entry.target.classList.contains('signature')) {
+                        setTimeout(() => {
+                            document.getElementById('endMark').classList.add('show');
+                        }, 1200);
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const fadeElems = document.querySelectorAll('.fade-in-section');
+        fadeElems.forEach(el => observer.observe(el));
+
+        // Убираем курсор у приветствия после завершения печати
+        setTimeout(() => {
+            const greeting = document.getElementById('greeting');
+            greeting.style.borderRight = 'none';
+        }, 3000);
+    </script>
+
+</body>
+</html>
